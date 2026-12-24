@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accueil - Gadimat</title>
-  <meta name="description" content="Gadimat — Panneaux, décor et matériaux de construction. Choisissez votre univers pour découvrir nos catalogues.">
+  <meta name="description" content="Gadimat — Découvrez nos univers Panneau et Décor, Matériaux de construction et Profile.">
   <meta name="theme-color" content="#2c518f">
   <meta property="og:title" content="Gadimat — Catalogue Digital">
-  <meta property="og:description" content="Panneaux, décor et matériaux de construction. Choisissez votre univers pour découvrir nos catalogues.">
+  <meta property="og:description" content="Découvrez nos univers Panneau et Décor, Matériaux de construction et Profile.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="Assets/homepage01.jpg">
   <link rel="icon" type="image/png" href="Assets/Logo-Gadimat01.png">
@@ -60,17 +60,17 @@
       line-height: 1.6;
     }
     .home-cards {
-      display: flex;
-      gap: 28px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2vw, 28px);
       justify-content: center;
-      max-width: 1000px;
+      max-width: 1260px;
       width: 100%;
     }
     .home-card {
       position: relative;
-      flex: 1;
-      min-width: min(300px, 100%);
+      min-width: 0;
+      width: 100%;
       aspect-ratio: 4 / 3;
       max-height: 400px;
       border-radius: var(--radius-xl);
@@ -209,7 +209,17 @@
     .home-subtitle { animation-delay: 0.2s; }
     .home-card:nth-child(1) { animation-delay: 0.28s; }
     .home-card:nth-child(2) { animation-delay: 0.38s; }
-    .home-footer { animation-delay: 0.5s; }
+    .home-card:nth-child(3) { animation-delay: 0.48s; }
+    .home-footer { animation-delay: 0.58s; }
+
+    @media (max-width: 1150px) {
+      .home-card-desc { display: none; }
+      .home-card-overlay { padding: 26px 14px 20px; }
+    }
+    @media (max-width: 899px) {
+      .home-cards { grid-template-columns: minmax(0, 480px); }
+      .home-card { aspect-ratio: 16 / 10; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .home-logo,
@@ -251,15 +261,9 @@
       .home-cards {
         gap: 18px;
       }
-      .home-card {
-        aspect-ratio: 16 / 10;
-      }
       .home-card-overlay {
         padding: 26px 20px 22px;
         gap: 8px;
-      }
-      .home-card-desc {
-        display: none;
       }
       .home-footer {
         margin-top: 32px;
@@ -272,7 +276,7 @@
     <img src="Assets/Logo-Gadimat01.png" alt="Gadimat" class="home-logo" width="406" height="614" fetchpriority="high">
     <p class="home-eyebrow">Bienvenue chez Gadimat</p>
     <h1 class="home-title">Choisissez votre univers</h1>
-    <p class="home-subtitle">Deux catalogues, une seule adresse&nbsp;: explorez nos panneaux décoratifs ou nos matériaux de construction.</p>
+    <p class="home-subtitle">Explorez nos panneaux décoratifs, nos matériaux de construction et nos profilés.</p>
 
     <div class="home-cards">
       <a href="panel.html" class="home-card" aria-label="Ouvrir le catalogue Panneau et Décor">
@@ -304,6 +308,21 @@
           </span>
         </div>
       </a>
+
+      <a href="profile.html" class="home-card" aria-label="Ouvrir le catalogue Profile">
+        <img src="Assets/AGT_Profile/LB-2200-Y_3041_Peru_Oak/AGT_LB-2200-Y_3041_Peru_Oak_Application_HD.png" alt="" class="home-card-img">
+        <div class="home-card-overlay">
+          <h2 class="home-card-title">Profile</h2>
+          <p class="home-card-desc">Découvrez les profilés AGT et GIZIR.</p>
+          <span class="home-card-cta">
+            Voir le catalogue
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
     </div>
 
     <p class="home-footer">© 2026 Gadimat — Tous droits réservés</p>
@@ -313,7 +332,6 @@
     (function () {
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var cards = document.querySelectorAll('.home-card');
-
       for (var i = 0; i < cards.length; i++) {
         cards[i].addEventListener('click', function (event) {
           if (reduceMotion || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;

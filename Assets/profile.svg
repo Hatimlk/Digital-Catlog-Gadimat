@@ -1,0 +1,36 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="studio" cx=".28" cy=".25" r=".85">
+      <stop stop-color="#fff9ed"/><stop offset="1" stop-color="#b6aea6"/>
+    </radialGradient>
+    <linearGradient id="top" x2=".22" y2="1">
+      <stop stop-color="#8a9197"/><stop offset=".35" stop-color="#e6e7e7"/>
+      <stop offset=".64" stop-color="#afb6bb"/><stop offset=".91" stop-color="#fff"/><stop offset="1" stop-color="#adb2b5"/>
+    </linearGradient>
+    <linearGradient id="side" x2=".25" y2="1">
+      <stop stop-color="#171d25"/><stop offset=".46" stop-color="#868f99"/><stop offset=".85" stop-color="#414952"/><stop offset="1" stop-color="#232932"/>
+    </linearGradient>
+    <linearGradient id="inside" x2=".85" y2=".55">
+      <stop stop-color="#434951"/><stop offset=".55" stop-color="#10141a"/><stop offset="1" stop-color="#272b31"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="19"/></filter>
+    <g id="tube">
+      <path fill="url(#top)" stroke="#fff" d="M0 0l680-480h154L154 0Z"/>
+      <path fill="url(#side)" d="M154 0l680-480v116L154 116Z"/>
+      <path fill="url(#inside)" d="M0 0h154v116H0Z"/>
+      <path fill="#626a72" d="M0 116l154-109v109Z"/>
+      <path fill="#30363c" d="M0 116l154-109v19L25 116Z"/>
+      <path fill="#e1e3e5" fill-rule="evenodd" stroke="white" d="M0 0h154v116H0ZM9 9v98h136V9Z"/>
+      <path stroke="#fff" opacity=".65" d="M154 1l680-480M154 114l680-480"/>
+    </g>
+  </defs>
+  <path fill="url(#studio)" d="M0 0h800v600H0Z"/>
+  <path fill="#332d2b" opacity=".6" filter="url(#blur)" d="M30 396L630 80H880V332L510 551Z"/>
+  <g transform="translate(54 288) skewY(16)">
+    <use href="#tube"/>
+    <use href="#tube" x="160"/>
+    <use href="#tube" x="320"/>
+    <use href="#tube" x="80" y="-118"/>
+    <use href="#tube" x="240" y="-118"/>
+  </g>
+</svg>

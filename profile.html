@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - AGT et GIZIR | Gadimat</title>
+  <meta name="theme-color" content="#2c518f">
+  <link rel="icon" type="image/png" href="Assets/Logo-Gadimat01.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .profile-brands, .views { display: grid; gap: 16px; }
+    .profile-brands { grid-template-columns: repeat(2, minmax(0, 221px)); }
+    .profile-brands button, .products-layout > *, .type-showcase > * { min-width: 0; }
+    .type-showcase__material { aspect-ratio: 1.28; }
+    .product-card__media { display: block; }
+    [data-brand="GIZIR"] img { width: 60%; }
+    .product-preview .product-preview__nav {
+      display: grid;
+      flex-shrink: 0;
+      background: white;
+      color: var(--accent);
+      border: 1px solid var(--line);
+    }
+    .product-preview .primary-btn { width: 100%; margin-top: 18px; }
+    .print-photo { display: none; }
+    @media (max-width: 1080px) {
+      .products-layout .product-preview { order: -1; }
+      .type-switch { flex-wrap: wrap; }
+      .type-showcase__material { width: 100%; }
+    }
+    @media print {
+      body::before, .section--brands, .section--types, .products-header button,
+      .product-preview, a.ghost-btn { display: none; }
+      .page-shell { width: 100%; padding: 0; }
+      .products-layout, .product-list { display: block; contain: none; }
+      .section, .brand-masthead { padding: 0; border: 0; box-shadow: none; }
+      .product-card { display: block; break-inside: avoid; margin-bottom: 12px; }
+      .product-card__media { display: flex; }
+      .product-card__media img { display: block; width: 50%; height: auto; object-fit: contain; }
+    }
+    dialog {
+      width: min(1120px, 95vw);
+      padding: clamp(16px, 3vw, 32px);
+      border: 0;
+      border-radius: var(--radius-lg);
+      color: var(--text);
+    }
+    dialog::backdrop { background: rgba(19, 32, 55, .68); }
+    .views { grid-template-columns: 1fr 1fr; }
+    .views img { width: 100%; display: block; border-radius: var(--radius-md); }
+    .views figure { margin: 0; }
+    .views figcaption { margin-top: 10px; font-weight: 600; color: var(--accent); }
+    @media (max-width: 700px) { .views { grid-template-columns: 1fr; } }
+    .brand-masthead__identity { text-decoration: none; }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    a.ghost-btn { display: inline-block; margin-top: 26px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="brand-masthead">
+      <div class="brand-masthead__main brand-masthead__main--logo-only">
+        <a class="brand-masthead__identity" href="index.html" aria-label="Retour à l’accueil Gadimat">
+          <img class="brand-masthead__logo" src="Assets/Logo-Gadimat02.png" alt="Gadimat">
+          <span class="brand-masthead__portfolio">PORTFOLIO STOCK</span>
+        </a>
+      </div>
+    </header>
+    <main>
+      <section class="section section--brands">
+        <div class="section-heading">
+          <h2>Choisir la marque</h2>
+
+        </div>
+        <div class="profile-brands">
+          <button class="brand-card" data-brand="AGT">
+            <span class="brand-card__index" aria-hidden="true">01</span>
+            <img class="brand-card__logo" src="Assets/Logos/AGT-logo.png" alt="AGT">
+          </button>
+          <button class="brand-card" data-brand="GIZIR">
+            <span class="brand-card__index" aria-hidden="true">02</span>
+            <img class="brand-card__logo" src="Assets/Logos/Gizir-logo.png" alt="GIZIR">
+          </button>
+        </div>
+      </section>
+      <section class="section section--types">
+        <div class="section-heading"><h2>Explorer les types de profilés</h2></div>
+        <div class="type-switch" role="group" aria-label="Modèles de profilés"></div>
+        <div class="type-showcase">
+          <div class="type-showcase__panel">
+            <p class="type-showcase__label">Type sélectionné</p>
+            <h3 id="model"></h3>
+            <p class="type-showcase__size"></p>
+            <p id="type-description"></p>
+            <ul class="feature-list"></ul>
+          </div>
+          <div class="type-showcase__material"><img class="type-showcase__image" alt=""></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="products-header">
+          <h2>Produits</h2>
+          <button class="primary-btn" id="export">Exporter le catalogue</button>
+        </div>
+        <div class="products-layout">
+          <div class="product-list"></div>
+          <aside class="product-preview" aria-label="Aperçu du profilé">
+            <div class="product-preview__surface">
+              <img class="product-preview__hero-image" alt="">
+              <span class="preview-badge"></span>
+            </div>
+            <div class="product-preview__info">
+              <div class="product-preview__header">
+                <img class="product-preview__brand-logo" alt="">
+                <span class="product-preview__reference"></span>
+              </div>
+              <h3 id="preview-title" aria-live="polite"></h3>
+              <div class="product-preview__controls">
+                <button class="product-preview__nav" aria-label="Produit précédent"></button>
+                <span class="product-preview__counter"></span>
+                <button class="product-preview__nav" aria-label="Produit suivant"></button>
+              </div>
+              <div class="product-meta">
+                <div><span>Modèle</span><strong id="preview-model"></strong></div>
+                <div><span>Référence</span><strong id="preview-code"></strong></div>
+              </div>
+              <button class="primary-btn" id="detail" aria-haspopup="dialog">Voir le détail →</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <template id="card">
+        <button class="product-card">
+          <span class="product-card__top">
+            <span class="product-card__brand"></span>
+            <span class="product-card__type"></span>
+          </span>
+          <h3></h3>
+          <span class="product-card__media">
+            <img class="product-card__thumb" alt="">
+            <img class="print-photo" alt="">
+          </span>
+          <span class="product-card__swatches"><span class="product-card__code"></span></span>
+        </button>
+      </template>
+      <a class="ghost-btn" href="index.html">← Retour à l’accueil</a>
+    </main>
+  </div>
+  <dialog aria-labelledby="product-title">
+    <div class="section-heading">
+      <h2 id="product-title"></h2>
+      <form method="dialog"><button class="ghost-btn">Fermer</button></form>
+    </div>
+    <div class="views">
+      <figure><img id="product-photo" alt=""><figcaption>Produit</figcaption></figure>
+      <figure><img id="application" alt=""><figcaption>Mise en situation</figcaption></figure>
+    </div>
+  </dialog>
+  <script src="profile.js"></script>
+</body>
+</html>
+
