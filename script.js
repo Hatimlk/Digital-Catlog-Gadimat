@@ -1,5 +1,4 @@
 const { createElement: h, useEffect, useRef, useState } = React;
-const gadimatLogo = "Assets/Logo-Gadimat02.png";
 const productSizeMap = {
   "MDF LAM": "2100 mm x 2800 mm",
   "HIGH GLOSS": "1220 mm x 2800 mm",
@@ -277,38 +276,6 @@ function getAvailableTypesForBrand(brand) {
 
 function isBrandTypeAllowed(brand, type) {
   return getAvailableTypesForBrand(brand).includes(type);
-}
-
-function renderGadimatHeader(title, text) {
-  const hasCopy = Boolean(title || text);
-
-  return h(
-    "section",
-    { className: "brand-masthead reveal" },
-    h(
-      "div",
-      { className: `brand-masthead__main ${hasCopy ? "" : "brand-masthead__main--logo-only"}`.trim() },
-      h(
-        "div",
-        { className: "brand-masthead__identity" },
-        h("img", {
-          className: "brand-masthead__logo",
-          src: gadimatLogo,
-          alt: "Logo Gadimat",
-        }),
-        h("span", { className: "brand-masthead__portfolio" }, "PORTFOLIO STOCK")
-      ),
-      hasCopy
-        ? h(
-          "div",
-          { className: "brand-masthead__copy" },
-          h("p", { className: "brand-masthead__eyebrow" }, "Catalogue Gadimat"),
-          h("h1", { className: "brand-masthead__title" }, title),
-          h("p", { className: "brand-masthead__text" }, text)
-        )
-        : null
-    )
-  );
 }
 
 function buildProductHash(product, type) {
@@ -634,8 +601,7 @@ function App() {
 
     return h(
       "div",
-      { className: "page-shell" },
-      renderGadimatHeader("", ""),
+      null,
       h(
         "section",
         { className: "section detail-page" },
@@ -708,8 +674,7 @@ function App() {
 
   return h(
     "div",
-    { className: "page-shell" },
-    renderGadimatHeader("", ""),
+    null,
     h(
       "main",
       null,

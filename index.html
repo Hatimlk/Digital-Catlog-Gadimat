@@ -1,19 +1,23 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accueil - Gadimat</title>
-  <meta name="description" content="Gadimat — Découvrez nos univers Panneau et Décor, Matériaux de construction et Profile.">
+  <meta name="description"
+    content="Gadimat — Découvrez nos univers Panneau et Décor, Matériaux de construction et Profile.">
   <meta name="theme-color" content="#2c518f">
   <meta property="og:title" content="Gadimat — Catalogue Digital">
-  <meta property="og:description" content="Découvrez nos univers Panneau et Décor, Matériaux de construction et Profile.">
+  <meta property="og:description"
+    content="Découvrez nos univers Panneau et Décor, Matériaux de construction et Profile.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="Assets/homepage01.jpg">
   <link rel="icon" type="image/png" href="Assets/Logo-Gadimat01.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="preload" as="image" href="Assets/homepage01.jpg">
   <link rel="preload" as="image" href="Assets/homepage02.jpeg">
@@ -31,11 +35,13 @@
       padding: 40px 20px 36px;
       text-align: center;
     }
+
     .home-logo {
       width: min(120px, 32vw);
       height: auto;
       margin-bottom: 18px;
     }
+
     .home-eyebrow {
       margin: 0 0 10px;
       font-size: 0.85rem;
@@ -44,6 +50,7 @@
       text-transform: uppercase;
       color: var(--muted);
     }
+
     .home-title {
       color: var(--accent);
       font-size: clamp(1.9rem, 4vw, 2.8rem);
@@ -52,6 +59,7 @@
       max-width: 800px;
       font-weight: 800;
     }
+
     .home-subtitle {
       margin: 0 0 36px;
       max-width: 560px;
@@ -59,6 +67,7 @@
       font-size: 1rem;
       line-height: 1.6;
     }
+
     .home-cards {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -67,6 +76,7 @@
       max-width: 1260px;
       width: 100%;
     }
+
     .home-card {
       position: relative;
       min-width: 0;
@@ -87,19 +97,23 @@
         border-color var(--transition),
         box-shadow var(--transition);
     }
+
     .home-card:hover,
     .home-card:focus-visible {
       transform: translateY(-8px);
       border-color: var(--accent);
       box-shadow: 0 32px 72px rgba(33, 58, 103, 0.28);
     }
+
     .home-card:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
+
     .home-card:active {
       transform: translateY(-3px);
     }
+
     .home-card-img {
       position: absolute;
       inset: 0;
@@ -108,10 +122,12 @@
       object-fit: cover;
       transition: transform 600ms ease;
     }
+
     .home-card:hover .home-card-img,
     .home-card:focus-visible .home-card-img {
       transform: scale(1.06);
     }
+
     .home-card-overlay {
       position: relative;
       z-index: 1;
@@ -126,11 +142,13 @@
       transform: translateY(14px);
       transition: opacity var(--transition), transform var(--transition);
     }
+
     .home-card:hover .home-card-overlay,
     .home-card:focus-visible .home-card-overlay {
       opacity: 1;
       transform: translateY(0);
     }
+
     .home-card-title {
       font-size: clamp(1.3rem, 2.3vw, 1.65rem);
       font-weight: 800;
@@ -138,6 +156,7 @@
       margin: 0;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
+
     .home-card-desc {
       color: rgba(255, 255, 255, 0.85);
       line-height: 1.55;
@@ -145,6 +164,7 @@
       max-width: 360px;
       font-size: 0.92rem;
     }
+
     .home-card-cta {
       display: inline-flex;
       align-items: center;
@@ -154,15 +174,18 @@
       color: #fff;
       margin-top: 4px;
     }
+
     .home-card-cta svg {
       width: 17px;
       height: 17px;
       transition: transform var(--transition);
     }
+
     .home-card:hover .home-card-cta svg,
     .home-card:focus-visible .home-card-cta svg {
       transform: translateX(5px);
     }
+
     .home-footer {
       margin-top: 44px;
       color: var(--muted);
@@ -181,6 +204,7 @@
     .home-container {
       transition: opacity 200ms ease, transform 200ms ease;
     }
+
     body.page-leaving .home-container {
       opacity: 0;
       transform: translateY(-10px);
@@ -191,11 +215,13 @@
         opacity: 0;
         transform: translateY(18px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
+
     .home-logo,
     .home-eyebrow,
     .home-title,
@@ -204,24 +230,57 @@
     .home-footer {
       animation: home-fade-up 0.55s ease both;
     }
-    .home-eyebrow { animation-delay: 0.08s; }
-    .home-title { animation-delay: 0.14s; }
-    .home-subtitle { animation-delay: 0.2s; }
-    .home-card:nth-child(1) { animation-delay: 0.28s; }
-    .home-card:nth-child(2) { animation-delay: 0.38s; }
-    .home-card:nth-child(3) { animation-delay: 0.48s; }
-    .home-footer { animation-delay: 0.58s; }
+
+    .home-eyebrow {
+      animation-delay: 0.08s;
+    }
+
+    .home-title {
+      animation-delay: 0.14s;
+    }
+
+    .home-subtitle {
+      animation-delay: 0.2s;
+    }
+
+    .home-card:nth-child(1) {
+      animation-delay: 0.28s;
+    }
+
+    .home-card:nth-child(2) {
+      animation-delay: 0.38s;
+    }
+
+    .home-card:nth-child(3) {
+      animation-delay: 0.48s;
+    }
+
+    .home-footer {
+      animation-delay: 0.58s;
+    }
 
     @media (max-width: 1150px) {
-      .home-card-desc { display: none; }
-      .home-card-overlay { padding: 26px 14px 20px; }
+      .home-card-desc {
+        display: none;
+      }
+
+      .home-card-overlay {
+        padding: 26px 14px 20px;
+      }
     }
+
     @media (max-width: 899px) {
-      .home-cards { grid-template-columns: minmax(0, 480px); }
-      .home-card { aspect-ratio: 16 / 10; }
+      .home-cards {
+        grid-template-columns: minmax(0, 480px);
+      }
+
+      .home-card {
+        aspect-ratio: 16 / 10;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .home-logo,
       .home-eyebrow,
       .home-title,
@@ -230,6 +289,7 @@
       .home-footer {
         animation: none;
       }
+
       .home-card,
       .home-card-img,
       .home-card-overlay,
@@ -237,10 +297,12 @@
       .home-container {
         transition: none;
       }
+
       .home-card:hover,
       .home-card:focus-visible {
         transform: none;
       }
+
       .home-card:hover .home-card-img,
       .home-card:focus-visible .home-card-img {
         transform: none;
@@ -252,25 +314,31 @@
         padding: 32px 16px 28px;
         justify-content: flex-start;
       }
+
       .home-logo {
         margin-bottom: 14px;
       }
+
       .home-subtitle {
         margin-bottom: 28px;
       }
+
       .home-cards {
         gap: 18px;
       }
+
       .home-card-overlay {
         padding: 26px 20px 22px;
         gap: 8px;
       }
+
       .home-footer {
         margin-top: 32px;
       }
     }
   </style>
 </head>
+
 <body>
   <main class="home-container">
     <img src="Assets/Logo-Gadimat01.png" alt="Gadimat" class="home-logo" width="406" height="614" fetchpriority="high">
@@ -286,7 +354,8 @@
           <p class="home-card-desc">Découvrez notre collection complète de panneaux MDF, High Gloss, et Supramat.</p>
           <span class="home-card-cta">
             Voir le catalogue
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
@@ -298,10 +367,12 @@
         <img src="Assets/homepage02.jpeg" alt="" class="home-card-img" loading="eager">
         <div class="home-card-overlay">
           <h2 class="home-card-title">Matériaux de construction</h2>
-          <p class="home-card-desc">Parcourez notre large gamme de matériaux de construction pour tous vos chantiers.</p>
+          <p class="home-card-desc">Parcourez notre large gamme de matériaux de construction pour tous vos chantiers.
+          </p>
           <span class="home-card-cta">
             Voir le catalogue
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
@@ -310,13 +381,14 @@
       </a>
 
       <a href="profile.html" class="home-card" aria-label="Ouvrir le catalogue Profile">
-        <img src="Assets/AGT_Profile/LB-2200-Y_3041_Peru_Oak/AGT_LB-2200-Y_3041_Peru_Oak_Application_HD.png" alt="" class="home-card-img">
+        <img src="Assets/Profile.jpeg" alt="" class="home-card-img">
         <div class="home-card-overlay">
           <h2 class="home-card-title">Profile</h2>
           <p class="home-card-desc">Découvrez les profilés AGT et GIZIR.</p>
           <span class="home-card-cta">
             Voir le catalogue
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
@@ -351,4 +423,5 @@
     })();
   </script>
 </body>
+
 </html>

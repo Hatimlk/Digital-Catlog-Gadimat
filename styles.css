@@ -83,6 +83,64 @@ body::before {
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), transparent 70%);
 }
 
+.brand-masthead .back-btn {
+  position: absolute;
+  left: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 12px 19px;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: .925rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(30, 51, 88, .05);
+  transition: background var(--transition), color var(--transition);
+}
+
+.back-btn svg {
+  display: block;
+  flex: none;
+  stroke: currentColor;
+}
+
+.brand-masthead .back-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.back-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.brand-masthead--materials .back-btn {
+  position: static;
+  transform: none;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 860px) {
+  .brand-masthead .back-btn {
+    position: static;
+    transform: none;
+    margin-bottom: 16px;
+    font-size: .82rem;
+  }
+}
+
+@media print {
+  .back-btn { display: none; }
+}
+
 .page-shell {
   width: min(1240px, calc(100% - 32px));
   margin: 0 auto;
@@ -103,6 +161,7 @@ body::before {
 }
 
 .brand-masthead {
+  position: relative;
   margin-bottom: 26px;
   padding: 28px 32px;
   border-radius: var(--radius-xl);
@@ -126,6 +185,8 @@ body::before {
 }
 
 .brand-masthead__identity {
+  color: var(--accent);
+  text-decoration: none;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
