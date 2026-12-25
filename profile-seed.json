@@ -1,0 +1,132 @@
+[
+  {
+    "brand": "AGT",
+    "type": "PROFILE",
+    "code": "726",
+    "label": "Soft Touch Storm Gray",
+    "finition": "LB-2050",
+    "surface_image_url": "Assets/AGT_Profile/LB-2050_726_Soft_Touch_Storm_Gray/AGT_LB-2050_726_Soft_Touch_Storm_Gray_Produit_HD.png",
+    "preview_image_url": "Assets/AGT_Profile/LB-2050_726_Soft_Touch_Storm_Gray/AGT_LB-2050_726_Soft_Touch_Storm_Gray_Application_HD.png",
+    "is_hidden": false
+  },
+  {
+    "brand": "AGT",
+    "type": "PROFILE",
+    "code": "3041",
+    "label": "Peru Oak",
+    "finition": "LB-2200-Y",
+    "surface_image_url": "Assets/AGT_Profile/LB-2200-Y_3041_Peru_Oak/AGT_LB-2200-Y_3041_Peru_Oak_Produit_HD.png",
+    "preview_image_url": "Assets/AGT_Profile/LB-2200-Y_3041_Peru_Oak/AGT_LB-2200-Y_3041_Peru_Oak_Application_HD.png",
+    "is_hidden": false
+  },
+  {
+    "brand": "AGT",
+    "type": "PROFILE",
+    "code": "248",
+    "label": "Teak",
+    "finition": "LB-3771",
+    "surface_image_url": "Assets/AGT_Profile/LB-3771_248_Teak/AGT_LB-3771_248_Teak_Produit_HD.png",
+    "preview_image_url": "Assets/AGT_Profile/LB-3771_248_Teak/AGT_LB-3771_248_Teak_Application_HD.png",
+    "is_hidden": false
+  },
+  {
+    "brand": "AGT",
+    "type": "PROFILE",
+    "code": "728",
+    "label": "Stone Grey",
+    "finition": "LB-3783",
+    "surface_image_url": "Assets/AGT_Profile/LB-3783_728_Stone_Grey/AGT_LB-3783_728_Stone_Grey_Produit_HD.png",
+    "preview_image_url": "Assets/AGT_Profile/LB-3783_728_Stone_Grey/AGT_LB-3783_728_Stone_Grey_Application_HD.png",
+    "is_hidden": false
+  },
+  {
+    "brand": "AGT",
+    "type": "PROFILE",
+    "code": "3037",
+    "label": "Texas Oak",
+    "finition": "LB-5014",
+    "surface_image_url": "Assets/AGT_Profile/LB-5014_3037_Texas_Oak/AGT_LB-5014_3037_Texas_Oak_Produit_HD.png",
+    "preview_image_url": "Assets/AGT_Profile/LB-5014_3037_Texas_Oak/AGT_LB-5014_3037_Texas_Oak_Application_HD.png",
+    "is_hidden": false
+  },
+  {
+    "brand": "GIZIR",
+    "type": "PROFILE",
+    "code": "1070",
+    "label": "Light Walnut",
+    "finition": "WP13",
+    "surface_image_url": "Assets/GIZIR_Profile/1070_Light_Walnut_WP13/GIZIR_1070_Light_Walnut_WP13_Produit_HD.png",
+    "preview_image_url": "Assets/GIZIR_Profile/1070_Light_Walnut_WP13/GIZIR_1070_Light_Walnut_WP13_Application_HD.png",
+    "is_hidden": false
+  },
+  {
+    "brand": "GIZIR",
+    "type": "PROFILE",
+    "code": "1080",
+    "label": "Dark Walnut",
+    "finition": "WP05",
+    "surface_image_url": "Assets/GIZIR_Profile/1080_Dark_Walnut_WP05/GIZIR_1080_Dark_Walnut_WP05_Produit_HD.png",
+    "preview_image_url": "Assets/GIZIR_Profile/1080_Dark_Walnut_WP05/GIZIR_1080_Dark_Walnut_WP05_Application_HD.png",
+    "is_hidden": false
+  },
+  {
+    "brand": "GIZIR",
+    "type": "PROFILE",
+    "code": "2060",
+    "label": "New Oak",
+    "finition": "WP01",
+    "surface_image_url": "Assets/GIZIR_Profile/2060_New_Oak_WP01/GIZIR_2060_New_Oak_WP01_Produit_HD.png",
+    "preview_image_url": "Assets/GIZIR_Profile/2060_New_Oak_WP01/GIZIR_2060_New_Oak_WP01_Application_HD.png",
+    "is_hidden": false
+  },
+  {
+    "brand": "GIZIR",
+    "type": "PROFILE",
+    "code": "7080",
+    "label": "Tobacco",
+    "finition": "WP18",
+    "surface_image_url": "Assets/GIZIR_Profile/7080_Tobacco_WP18/GIZIR_7080_Tobacco_WP18_Produit_HD.png",
+    "preview_image_url": "Assets/GIZIR_Profile/7080_Tobacco_WP18/GIZIR_7080_Tobacco_WP18_Application_HD.png",
+    "is_hidden": false
+  },
+  {
+    "brand": "GIZIR",
+    "type": "PROFILE",
+    "code": "S028",
+    "label": "Light Grey",
+    "finition": "WP07",
+    "surface_image_url": "Assets/GIZIR_Profile/S028_Light_Grey_WP07/GIZIR_S028_Light_Grey_WP07_Produit_HD.png",
+    "preview_image_url": "Assets/GIZIR_Profile/S028_Light_Grey_WP07/GIZIR_S028_Light_Grey_WP07_Application_HD.png",
+    "is_hidden": false
+  },
+  {
+    "brand": "GIZIR",
+    "type": "PROFILE",
+    "code": "S034",
+    "label": "Winter Grey",
+    "finition": "WP02",
+    "surface_image_url": "Assets/GIZIR_Profile/S034_Winter_Grey_WP02/GIZIR_S034_Winter_Grey_WP02_Produit_HD.png",
+    "preview_image_url": "Assets/GIZIR_Profile/S034_Winter_Grey_WP02/GIZIR_S034_Winter_Grey_WP02_Application_HD.png",
+    "is_hidden": false
+  },
+  {
+    "brand": "GIZIR",
+    "type": "PROFILE",
+    "code": "S036",
+    "label": "Dark Grey",
+    "finition": "WP02",
+    "surface_image_url": "Assets/GIZIR_Profile/S036_Dark_Grey_WP02/GIZIR_S036_Dark_Grey_WP02_Produit_HD.png",
+    "preview_image_url": "Assets/GIZIR_Profile/S036_Dark_Grey_WP02/GIZIR_S036_Dark_Grey_WP02_Application_HD.png",
+    "is_hidden": false
+  },
+  {
+    "brand": "GIZIR",
+    "type": "PROFILE",
+    "code": "S038",
+    "label": "Dust Grey",
+    "finition": "WP02",
+    "surface_image_url": "Assets/GIZIR_Profile/S038_Dust_Grey_WP02/GIZIR_S038_Dust_Grey_WP02_Produit_HD.png",
+    "preview_image_url": "Assets/GIZIR_Profile/S038_Dust_Grey_WP02/GIZIR_S038_Dust_Grey_WP02_Application_HD.png",
+    "is_hidden": false
+  }
+]

@@ -1,23 +1,4 @@
-﻿const profiles = {
-  AGT: [
-    "LB-2050_726_Soft_Touch_Storm_Gray",
-    "LB-2200-Y_3041_Peru_Oak",
-    "LB-3771_248_Teak",
-    "LB-3783_728_Stone_Grey",
-    "LB-5014_3037_Texas_Oak",
-  ],
-  GIZIR: [
-    "1070_Light_Walnut_WP13",
-    "1080_Dark_Walnut_WP05",
-    "2060_New_Oak_WP01",
-    "7080_Tobacco_WP18",
-    "S028_Light_Grey_WP07",
-    "S034_Winter_Grey_WP02",
-    "S036_Dark_Grey_WP02",
-    "S038_Dust_Grey_WP02",
-  ],
-};
-
+const profiles = { AGT: [], GIZIR: [] };
 const brands = document.querySelectorAll("[data-brand]");
 const find = selector => document.querySelector(selector);
 const list = find(".product-list");
@@ -25,20 +6,8 @@ const detailPage = find(".detail-page");
 const catalogTitle = document.title;
 let products = [];
 let current = 0;
-
-function parseProduct(brand, folder) {
-  const parts = folder.split("_");
-  const model = brand === "AGT" ? parts.shift() : parts.pop();
-  const code = parts.shift();
-  const name = parts.join(" ");
-  const path = `Assets/${brand}_Profile/${folder}/${brand}_${folder}_`;
-  return {
-    brand, model, code, name,
-    title: `${code} - ${name.toUpperCase()}`,
-    photo: path + "Produit_HD.png",
-    application: path + "Application_HD.png",
-  };
-}
+let loading = true;
+let loadFailed = false;
 
 function markSelected(button, active) {
   button.classList.toggle("is-active", active);
@@ -101,9 +70,18 @@ function selectBrand(brand) {
   const logo = find(".brand-card.is-active img");
   find(".product-preview__brand-logo").src = logo.src;
   find(".product-preview__brand-logo").alt = brand;
-  products = profiles[brand].map(folder => parseProduct(brand, folder));
+  products = profiles[brand];
+  current = 0;
+  const empty = products.length === 0;
+  find(".products-layout").hidden = empty;
+  find("#export").disabled = empty;
+  const status = find("#catalog-status");
+  status.hidden = !empty;
+  status.textContent = loading ? "Chargement des profilés…" : loadFailed
+    ? "Impossible de charger les profilés. Actualisez la page pour réessayer."
+    : "Aucun profilé disponible pour cette marque.";
   list.replaceChildren(...products.map(productCard));
-  selectProduct(0);
+  if (!empty) selectProduct(0);
 }
 
 for (const button of brands) {
@@ -112,8 +90,8 @@ for (const button of brands) {
 find(".product-preview__nav:first-child").onclick = () => selectProduct(current - 1);
 find(".product-preview__nav:last-child").onclick = () => selectProduct(current + 1);
 function renderRoute() {
-  const [, brand, code] = location.hash.match(/^#produit\/(AGT|GIZIR)\/([A-Z0-9]+)$/) || [];
-  const index = brand ? profiles[brand].findIndex(folder => parseProduct(brand, folder).code === code) : -1;
+  const [, brand, code] = location.hash.match(/^#produit\/(AGT|GIZIR)\/([^/]+)$/) || [];
+  const index = brand ? profiles[brand].findIndex(p => encodeURIComponent(p.code) === code) : -1;
   const wasOpen = !detailPage.hidden;
   detailPage.hidden = index < 0;
   find("#catalog").hidden = !detailPage.hidden;
@@ -125,7 +103,7 @@ function renderRoute() {
     }
     return;
   }
-  if (products[current].brand !== brand) selectBrand(brand);
+  if (products[current]?.brand !== brand) selectBrand(brand);
   selectProduct(index);
   const p = products[current];
   document.title = `${p.brand} – ${p.title} | Gadimat`;
@@ -135,6 +113,8 @@ function renderRoute() {
   find("#detail-code").textContent = p.code;
   find("#detail-model").textContent = p.model;
   find("#detail-brand").textContent = p.brand;
+  find("#detail-thickness").textContent = p.thickness || "";
+  find("#detail-thickness").parentElement.hidden = !p.thickness;
   find("#product-photo").src = p.photo;
   find("#product-photo").alt = "Profilé " + p.model + " " + p.name;
   find("#application").src = p.application;
@@ -145,7 +125,7 @@ function renderRoute() {
 
 find("#detail").onclick = () => {
   const p = products[current];
-  history.pushState({ fromCatalog: true }, "", `#produit/${p.brand}/${p.code}`);
+  history.pushState({ fromCatalog: true }, "", `#produit/${p.brand}/${encodeURIComponent(p.code)}`);
   renderRoute();
 };
 find(".detail-page__back").onclick = () => {
@@ -156,6 +136,7 @@ find(".detail-page__back").onclick = () => {
 window.addEventListener("hashchange", renderRoute);
 const printCatalog = find("#print-catalog");
 function preparePrint() {
+  if (!products.length) return;
   const date = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
   const summary = `${products[0].brand} - Profile — ${products.length} produit(s)`;
   printCatalog.replaceChildren();
@@ -202,5 +183,39 @@ find("#export").onclick = async event => {
     button.disabled = false;
   }
 };
+async function loadProfiles() {
+  try {
+    const url = new URL("/rest/v1/products", SUPABASE_URL);
+    url.search = new URLSearchParams({
+      select: "brand,code,label,finition,epaisseur,surface_image_url,preview_image_url",
+      type: "eq.PROFILE", brand: "in.(AGT,GIZIR)", is_hidden: "not.is.true", order: "code.asc",
+    });
+    const response = await fetch(url, {
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY },
+      cache: "no-store",
+    });
+    if (!response.ok) throw new Error("Supabase HTTP " + response.status);
+    for (const row of await response.json()) {
+      if (!Object.hasOwn(profiles, row.brand) || !row.code || !row.label) continue;
+      profiles[row.brand].push({
+        brand: row.brand, code: row.code, name: row.label, model: row.finition || "—",
+        thickness: row.epaisseur, title: row.code + " - " + row.label.toUpperCase(),
+        photo: row.surface_image_url, application: row.preview_image_url || row.surface_image_url,
+      });
+    }
+    for (const items of Object.values(profiles)) {
+      items.sort((a, b) => a.brand === "AGT"
+        ? a.model.localeCompare(b.model, "fr", { numeric: true })
+        : a.code.localeCompare(b.code, "fr", { numeric: true }));
+    }
+  } catch (error) {
+    console.error("Chargement des profilés", error);
+    loadFailed = true;
+  }
+  loading = false;
+  selectBrand(find(".brand-card.is-active").dataset.brand);
+  renderRoute();
+}
+
 selectBrand("AGT");
-renderRoute();
+loadProfiles();

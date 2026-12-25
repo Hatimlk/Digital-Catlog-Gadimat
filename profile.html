@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=home-link-2">
   <style>
+    .products-layout[hidden] { display: none; }
     .profile-brands { display: grid; gap: 16px; }
     .profile-brands { grid-template-columns: repeat(2, minmax(0, 221px)); }
     .profile-brands button, .products-layout > *, .type-showcase > * { min-width: 0; }
@@ -128,9 +129,10 @@
       <section class="section">
         <div class="products-header">
           <h2>Produits</h2>
-          <button class="primary-btn" id="export">Exporter le catalogue</button>
+          <button class="primary-btn" id="export" disabled>Exporter le catalogue</button>
         </div>
-        <div class="products-layout">
+        <p id="catalog-status" role="status">Chargement des profilés…</p>
+        <div class="products-layout" hidden>
           <div class="product-list"></div>
           <aside class="product-preview" aria-label="Aperçu du profilé">
             <div class="product-preview__surface">
@@ -186,6 +188,7 @@
             <div><span>Type</span><strong>Profile</strong></div>
             <div><span>Modèle</span><strong id="detail-model"></strong></div>
             <div><span>Marque</span><strong id="detail-brand"></strong></div>
+            <div hidden><span>Épaisseur</span><strong id="detail-thickness"></strong></div>
           </div>
         </div>
         <div class="detail-page__surface"><img id="product-photo" alt=""></div>
@@ -207,7 +210,8 @@
       <div><time></time><span></span></div>
     </header>
   </template>
-  <script src="profile.js?v=5"></script>
+  <script src="catalog-config.js"></script>
+  <script src="profile.js?v=6"></script>
 </body>
 </html>
 

@@ -1,8 +1,3 @@
-// --- SUPABASE CONFIGURATION ---
-// IMPORTANT: Replace these with your actual Supabase Project URL and Anon Key
-const SUPABASE_URL = 'https://hcrfhiponimvivbrznwk.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhjcmZoaXBvbmltdml2YnJ6bndrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwNzgzMjQsImV4cCI6MjA5NDY1NDMyNH0.LCgAOm_aOcLx6CuT7gOjJzLyBX8UzwN-SCV9KZ8DD90';
-
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // --- AUTHENTICATION & DOM ELEMENTS ---
@@ -69,6 +64,7 @@ function getBrandLogo(brand) {
     const b = (brand || '').toUpperCase();
     const logos = {
         AGT: 'Assets/Logos/AGT-logo.png',
+        GIZIR: 'Assets/Logos/Gizir-logo.png',
         CAMSAN: 'Assets/Logos/Camsan-logo.png',
         KRONOSPAN: 'Assets/Logos/Kronospan-logo.png',
         VENNI: 'Assets/Logos/Venni-logo.png',
@@ -246,6 +242,48 @@ logoutBtn.addEventListener('click', async () => {
     await supabaseClient.auth.signOut();
 });
 
+const importProfiles = document.getElementById('importProfiles');
+const importStatus = document.getElementById('importStatus');
+importProfiles.onclick = async () => {
+    if (!currentSession || importProfiles.disabled) return;
+    importProfiles.disabled = true;
+    importStatus.textContent = 'Vérification des références…';
+    try {
+        const response = await fetch('profile-seed.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Fichier des profilés indisponible.');
+        const seed = await response.json();
+        const key = row => row.brand + '/' + row.code.trim().toUpperCase();
+        if (seed.length !== 13 || new Set(seed.map(key)).size !== 13 ||
+            seed.some(row => row.type !== 'PROFILE' || !['AGT', 'GIZIR'].includes(row.brand))) {
+            throw new Error('Liste des profilés incorrecte.');
+        }
+        const { data, error } = await supabaseClient.from('products').select('brand,code').eq('type', 'PROFILE');
+        if (error) throw error;
+        const existing = new Set(data.map(key));
+        const missing = seed.filter(row => !existing.has(key(row)));
+        if (missing.length && existing.size && !confirm(
+            `Importer les ${missing.length} références absentes ? Cela peut rétablir des profilés supprimés ou dont le code a changé.`
+        )) {
+            importStatus.textContent = 'Import annulé.';
+            return;
+        }
+        if (missing.length) {
+            const { error: insertError } = await supabaseClient.from('products').insert(missing);
+            if (insertError) throw insertError;
+        }
+        await fetchProducts();
+        const saved = new Set(products.filter(p => p.type === 'PROFILE').map(key));
+        if (!seed.every(row => saved.has(key(row)))) throw new Error('Import à vérifier après actualisation.');
+        importStatus.textContent = 'Import vérifié · 5 profilés AGT et 8 GIZIR.';
+        importProfiles.hidden = true;
+        if (location.hash === '#import-profile') history.replaceState(null, '', location.pathname + location.search);
+    } catch (error) {
+        importStatus.textContent = 'Import interrompu. ' + error.message;
+    } finally {
+        importProfiles.disabled = false;
+    }
+};
+
 // --- FETCH DATA ---
 async function fetchProducts() {
     loadingIndicator.classList.remove('hidden');
@@ -261,6 +299,7 @@ async function fetchProducts() {
         if (error) throw error;
 
         products = data;
+        importProfiles.hidden = products.some(p => p.type === 'PROFILE') && location.hash !== '#import-profile';
         renderProducts(data);
     } catch (error) {
         console.error('Error fetching products:', error);
@@ -280,6 +319,7 @@ function renderProducts(data) {
         const brandOk = selectedBrands.size === 0 || selectedBrands.has((p.brand || '').toUpperCase());
         const typeOk = selectedTypes.size === 0 || selectedTypes.has(p.type);
         const searchOk = !searchQuery ||
+            (p.type === 'PROFILE' && p.finition?.toLowerCase().includes(searchQuery)) ||
             (p.code && p.code.toLowerCase().includes(searchQuery)) ||
             (p.label && p.label.toLowerCase().includes(searchQuery)) ||
             (p.brand && p.brand.toLowerCase().includes(searchQuery));
@@ -519,7 +559,23 @@ if (deleteSelectedBtn) {
 }
 
 // --- MODAL & FORM LOGIC ---
+function updateProfileFields() {
+    const profile = typeInput.value === 'PROFILE';
+    document.getElementById('finishLabel').textContent = profile ? 'Modèle *' : 'Finition';
+    finitionInput.placeholder = profile ? 'Ex. LB-2050, WP02' : 'Ex. Mat, Brillant, Laqué';
+    for (const option of brandInput.options) {
+        option.disabled = !!option.value && profile && !['AGT', 'GIZIR'].includes(option.value);
+    }
+    if (brandInput.selectedOptions[0]?.disabled) brandInput.value = '';
+}
+typeInput.onchange = updateProfileFields;
+brandInput.onchange = () => {
+    if (brandInput.value === 'GIZIR') typeInput.value = 'PROFILE';
+    updateProfileFields();
+};
+
 function openModal(isEdit = false) {
+    updateProfileFields();
     modalTitle.textContent = isEdit ? 'Modifier le produit' : 'Ajouter un produit';
     formError.classList.add('hidden');
     productModal.classList.remove('hidden');
@@ -572,6 +628,22 @@ saveBtn.addEventListener('click', async () => {
     }
 
     const isEdit = !!productIdInput.value;
+
+    if (brandInput.value === 'GIZIR' && typeInput.value !== 'PROFILE') {
+        return showError('Choisissez le type PROFILE pour GIZIR.');
+    }
+    if (typeInput.value === 'PROFILE') {
+        codeInput.value = codeInput.value.trim();
+        labelInput.value = labelInput.value.trim();
+        finitionInput.value = finitionInput.value.trim();
+        if (!finitionInput.value || !codeInput.value || !labelInput.value) {
+            return showError('Renseignez le modèle, le code et le libellé du profilé.');
+        }
+        if (products.some(p => p.type === 'PROFILE' && p.brand === brandInput.value &&
+            p.code.toUpperCase() === codeInput.value.toUpperCase() && p.id !== productIdInput.value)) {
+            return showError('Ce code existe déjà pour cette marque de profilés.');
+        }
+    }
 
     if (!isEdit && !surfaceImageInput.files[0]) {
         showError("Une image de surface est obligatoire pour un nouveau produit.");
